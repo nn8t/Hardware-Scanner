@@ -1,0 +1,6 @@
+# scan reports contain hardware serial numbers - never upload them
+Hardware-Report-*.txt
+Hardware-Deep-*.txt
+nn8t-Report-*.txt
+nn8t-Deep-*.txt
+*.log
