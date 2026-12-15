@@ -1589,8 +1589,8 @@ function Deep-RAM {
         KV 'Theoretical peak bandwidth' ('{0:N1} GB/s  ({1} MT/s x 8 bytes x {2} channel(s))' -f ($cspd * 8 * $chans / 1000), $cspd, $chans)
     }
     foreach ($r in ($smb | Where-Object { $_.Type -eq 19 })) {
-        $s = SD $r 4; $e = SD $r 8
-        if ($s -eq 0xFFFFFFFF) { $sb = SQ $r 0x0F; $eb = SQ $r 0x17 } else { $sb = [uint64]$s * 1KB; $eb = [uint64]$e * 1KB + 1023 }
+        $s = SD $r 4; $en = SD $r 8
+        if ($s -eq 0xFFFFFFFF) { $sb = SQ $r 0x0F; $eb = SQ $r 0x17 } else { $sb = [uint64]$s * 1KB; $eb = [uint64]$en * 1KB + 1023 }
         KV 'Physical address map (type 19)' ('0x{0:X} - 0x{1:X}  ({2})' -f $sb, $eb, (Format-Bytes ($eb - $sb + 1)))
     }
     Sub 'Live memory manager counters (every value)'
@@ -2249,8 +2249,8 @@ function Show-DeepMenu {
         [Console]::WriteLine()
         [Console]::WriteLine("$Margin$C_Pink$G_BAR$C_White DEEP SCAN$C_Dim  -  pick a part, get everything about it$R")
         $rows = @(@('1', 'CPU', '2', 'RAM', '3', 'GPU'), @('4', 'Monitor', '5', 'Storage (SSD/HDD)', '6', 'Motherboard & firmware'), @('7', 'Network adapter', '8', 'USB device', '9', 'Any device (search)'))
-        foreach ($r in $rows) {
-            [Console]::WriteLine(("$Margin   $C_Ok[{0}]$C_Text {1,-18}$C_Ok[{2}]$C_Text {3,-22}$C_Ok[{4}]$C_Text {5}$R" -f $r[0], $r[1], $r[2], $r[3], $r[4], $r[5]))
+        foreach ($mr in $rows) {
+            [Console]::WriteLine(("$Margin   $C_Ok[{0}]$C_Text {1,-18}$C_Ok[{2}]$C_Text {3,-22}$C_Ok[{4}]$C_Text {5}$R" -f $mr[0], $mr[1], $mr[2], $mr[3], $mr[4], $mr[5]))
         }
         [Console]::WriteLine("$Margin   $C_Dim[Q] back$R")
         [Console]::Write("$Margin$C_Pink" + 'nn8t' + "$C_Dim@$C_Cyan" + 'deep' + $C_Dim + ':~$ ' + "$R$E[?25h")
@@ -2350,7 +2350,7 @@ try {
         $sub = 'H A R D W A R E   S C A N N E R'
         [Console]::Write((Get-Pad $sub.Length)); Write-Type $sub $C_Cyan 9; [Console]::WriteLine()
         Write-GradLine 52 -Animate
-        $tag = "v2.0   $G_DOT   deep hardware report + DNA mode   $G_DOT   read-only"
+        $tag = "v2.1   $G_DOT   deep hardware report + DNA mode   $G_DOT   read-only"
         [Console]::WriteLine((Get-Pad $tag.Length) + $C_Dim + $tag + $R)
         $crl = "$([char]0x00A9) 2026 nn8t  $G_DOT  all rights reserved"
         [Console]::WriteLine((Get-Pad $crl.Length) + $C_Dim + $crl + $R)
